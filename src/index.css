@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 60%;
+    --radius: 0.5rem;
+    --sidebar-background: 210 40% 98%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 217 91% 60%;
+
+    --font-heading: 'IBM Plex Sans Arabic', sans-serif;
+    --font-body: 'Noto Sans Arabic', sans-serif;
+    --font-code: 'Fira Code', monospace;
+
+    --success: 142 71% 45%;
+    --warning: 38 92% 50%;
+    --info: 217 91% 60%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 96%;
+    --card: 217 33% 17%;
+    --card-foreground: 210 40% 96%;
+    --popover: 217 33% 17%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 96%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 217 33% 25%;
+    --input: 217 33% 25%;
+    --ring: 217 91% 60%;
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 217 33% 25%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    line-height: 1.8;
+    direction: rtl;
+    text-align: right;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    line-height: 1.4;
+  }
+  code, pre, .font-code {
+    font-family: var(--font-code);
+  }
+}
+
+@layer components {
+  .code-block {
+    @apply relative bg-slate-900 text-slate-100 rounded-lg p-4 overflow-x-auto;
+    direction: ltr;
+    text-align: left;
+  }
+  .code-block pre {
+    @apply m-0 p-0 bg-transparent text-sm leading-7;
+  }
+  .keyword { color: #60A5FA; }
+  .string { color: #4ADE80; }
+  .comment { color: #94A3B8; font-style: italic; }
+  .function { color: #FBBF24; }
+  .number { color: #F87171; }
+  .type { color: #C084FC; }
+  .operator { color: #F472B6; }
+
+  .dr-tip {
+    @apply relative border-r-4 border-blue-500 bg-blue-50 dark:bg-blue-950/30 p-4 rounded-lg my-4;
+  }
+  .dr-tip::before {
+    content: "💡 نصيحة الدكتورة خديجة";
+    @apply block font-bold text-blue-700 dark:text-blue-400 mb-2 text-sm;
+    font-family: var(--font-heading);
+  }
+
+  .common-mistake {
+    @apply relative border-r-4 border-red-500 bg-red-50 dark:bg-red-950/30 p-4 rounded-lg my-4;
+  }
+  .common-mistake::before {
+    content: "⚠️ خطأ شائع";
+    @apply block font-bold text-red-700 dark:text-red-400 mb-2 text-sm;
+    font-family: var(--font-heading);
+  }
+
+  .exam-question {
+    @apply relative border-r-4 border-amber-500 bg-amber-50 dark:bg-amber-950/30 p-4 rounded-lg my-4;
+  }
+  .exam-question::before {
+    content: "📝 سؤال امتحاني مهم";
+    @apply block font-bold text-amber-700 dark:text-amber-400 mb-2 text-sm;
+    font-family: var(--font-heading);
+  }
+
+  .lesson-section {
+    @apply mb-8 scroll-mt-4;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 3px;
+  }
+}
+
+/* GSAP animations initial states */
+.gsap-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Blinking cursor animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink 1s infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .gsap-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+pre, code {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: plaintext;
+  font-family: Consolas, "Courier New", monospace;
+  white-space: pre-wrap;
+}
